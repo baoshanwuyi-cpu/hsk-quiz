@@ -60,10 +60,11 @@ let TRD=null;         // いま開いているクイズの訳
 function pick(e,...a){if(!e)return"";const v=e[LG]??e.ja;return typeof v==="function"?v(...a):(v??"")}
 function t(k,...a){const e=(QU&&QU[k])||A[k]||UI.idx[k]||UI.common[k];return e?pick(e,...a):k}
 function tr(key,f,ja){if(LG==="ja")return ja;const v=TRD?.[LG]?.[key]?.[f];return v??ja}
-const lvName=n=>pick(UI.common.lv,n);
+const LV79={ja:"7〜9級",en:"Levels 7–9",ko:"7~9급","zh-Hans":"7～9级","zh-Hant":"7～9級"};
+const lvName=n=>+n===79?(LV79[LG]||LV79.ja):pick(UI.common.lv,n);
 
 const TYPES=["col","res","syn","err","ord"];
-const LVS={col:[1,2,3,4,5,6],res:[2,3,4,5,6],syn:[2,3,4,5,6],err:[2,3,4,5,6],ord:[2,3,4,5,6]};
+const LVS={col:[1,2,3,4,5,6,79],res:[2,3,4,5,6,79],syn:[2,3,4,5,6,79],err:[2,3,4,5,6,79],ord:[2,3,4,5,6,79]};
 const fileOf=(type,lv)=>type==="col"?"col"+lv:type;
 const typeName=type=>pick(UI.idx["t_"+type]);
 
@@ -315,7 +316,7 @@ const SYN={
 // ===== 4) 文法の誤用 =====
 const TYK=["order","choice","miss","extra","other"],L="ABCD";
 function gram(q){return (q.g||[]).map(n=>C.d.G[n]).filter(Boolean).join("／")}
-function gramL(q){const s=gram(q);return LG==="ja"?s:s.replace(/（(\d)級・(\d+)）/g,(m,l,n)=>LG==="en"?` (Level ${l}, No. ${n})`:LG==="ko"?` (${l}급·${n})`:`（${lvName(l)}·${n}）`)}
+function gramL(q){const s=gram(q);return LG==="ja"?s:s.replace(/（(\d|7〜9)級・(\d+)）/g,(m,l,n)=>{const L=lvName(l==="7〜9"?79:l);return LG==="en"?` (${L}, No. ${n})`:LG==="ko"?` (${L}·${n})`:`（${L}·${n}）`})}
 function errFull(q){const c=esc(q.c);if(!q.h)return c;const h=esc(q.h),k=c.indexOf(h);return k<0?c:c.slice(0,k)+"<mark>"+h+"</mark>"+c.slice(k+h.length)}
 const ERR={
   start(ids){const Q=C.d.Q;const ty=TYK.includes(C.mode)?C.mode:"all";
