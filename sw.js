@@ -1,5 +1,5 @@
 // 電波がなくても使えるように、アプリのファイルを端末に保存する
-const V="hsk-638a55adee";
+const V="hsk-d0e1cf6c8c";
 const PRE=["./","app.css","app.js","data/col1.json","data/col2.json","data/col3.json","data/col4.json","data/col5.json","data/col6.json","data/col79.json","data/err.json","data/index.json","data/ord.json","data/res.json","data/syn.json","icons/apple-touch-icon.png","icons/icon-192.png","icons/icon-512.png","icons/maskable-512.png","index.html","manifest.webmanifest","ui.js"];
 self.addEventListener("install",e=>e.waitUntil(caches.open(V).then(c=>c.addAll(PRE))));
 self.addEventListener("activate",e=>e.waitUntil(

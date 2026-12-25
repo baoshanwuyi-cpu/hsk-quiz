@@ -64,7 +64,7 @@ const LV79={ja:"7〜9級",en:"Levels 7–9",ko:"7~9급","zh-Hans":"7～9级","zh
 const lvName=n=>+n===79?(LV79[LG]||LV79.ja):pick(UI.common.lv,n);
 
 const TYPES=["col","res","syn","err","ord"];
-const LVS={col:[1,2,3,4,5,6,79],res:[2,3,4,5,6,79],syn:[2,3,4,5,6,79],err:[2,3,4,5,6,79],ord:[2,3,4,5,6,79]};
+const LVS={col:[1,2,3,4,5,6,79],res:[1,2,3,4,5,6,79],syn:[1,2,3,4,5,6,79],err:[1,2,3,4,5,6,79],ord:[1,2,3,4,5,6,79]};
 const fileOf=(type,lv)=>type==="col"?"col"+lv:type;
 const typeName=type=>pick(UI.idx["t_"+type]);
 
